@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: font1;
+  src: url(/Fonts/Lausanne-300.woff2);
+}
+
+@font-face {
+  font-family: font2;
+  src: url(/Fonts/Lausanne-500.woff2);
+}
+
+body{
+  overflow-x: hidden;
+}
+
+.video-wrapper :is(video, iframe) {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 5%;
+  overflow: hidden;
+}
+
+.moveX {
+  animation-name: moveAnimation;
+  animation-duration: 10s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+
+.moveLink {
+  opacity: 0;
+  transition: all ease .2s;
+}
+
+.link:hover .moveLink {
+  opacity: 1;
+}
+
+
+@keyframes moveAnimation {
+  from {
+    transform: translate(0);
+  } to {
+    transform: translate(-100%);
+  }
+}
